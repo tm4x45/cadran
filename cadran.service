@@ -1,0 +1,19 @@
+[Unit]
+Description=Cadran de bureau
+Wants=network-online.target time-sync.target
+Conflicts=getty@tty1.service
+StartLimitIntervalSec=0
+
+[Service]
+User=cadran
+Group=video
+ExecStart=/usr/bin/python3 /opt/cadran/cadran.py
+Restart=always
+RestartSec=10
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
