@@ -56,7 +56,7 @@ class Reglages:
         self.latitude = c.getfloat('meteo', 'latitude', fallback=45.5088)
         self.longitude = c.getfloat('meteo', 'longitude', fallback=-73.5878)
         self.soir = plage(c.get('affichage', 'soir', fallback='18:00-08:00'))
-        self.noir = plage(c.get('affichage', 'noir', fallback='23:00-06:00'))
+        self.noir = plage(c.get('affichage', 'noir', fallback=''))
 
 
 def plage(texte):

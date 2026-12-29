@@ -24,7 +24,7 @@ L'installation change le mode d'affichage du Zero pour cet écran. Les fichiers 
 
 ## Réglages
 
-Dans `/etc/cadran/reglages.ini` : adresse du Kanban, coordonnées pour la météo, heures de la version soir et de l'écran noir. Après un changement :
+Dans `/etc/cadran/reglages.ini` : adresse du Kanban, coordonnées pour la météo, heures de la version soir et, au besoin, d'un écran noir (désactivé par défaut). Après un changement :
 
 ```bash
 sudo systemctl restart cadran
