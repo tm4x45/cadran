@@ -257,6 +257,45 @@ def attenuer(img, pourcent):
     return img if pourcent >= 100 else img.point(lambda v: v * pourcent // 100)
 
 
+def phrase_du_jour(jour):
+    """Une phrase par jour, la même jusqu'à minuit ; toutes passent avant qu'une revienne."""
+    lignes = (ICI / 'phrases.txt').read_text(encoding='utf-8').splitlines()
+    phrases = [l.strip() for l in lignes if l.strip() and not l.startswith('#')] or ['Tout est fait']
+    return phrases[jour.toordinal() * 7 % len(phrases) if len(phrases) % 7 else jour.toordinal() % len(phrases)]
+
+
+def en_lignes(texte, f, maxi):
+    """Coupe en lignes de longueurs proches, ou None si un mot dépasse."""
+    def couper_a(l):
+        lignes = ['']
+        for mot in texte.split(' '):
+            essai = f'{lignes[-1]} {mot}'.strip()
+            if f.getlength(essai) <= l:
+                lignes[-1] = essai
+            elif f.getlength(mot) > l:
+                return None
+            else:
+                lignes.append(mot)
+        return lignes
+    large = couper_a(maxi)
+    if large:
+        for l in range(60, maxi, 4):
+            serre = couper_a(l)
+            if serre and len(serre) == len(large):
+                return serre
+    return large
+
+
+def ecrire_phrase(d, texte, haut, bas, couleur):
+    for taille in (26, 24, 22, 20, 18):
+        lignes, inter = en_lignes(texte, police('titre', taille), 212), round(taille * 1.25)
+        if lignes and len(lignes) * inter <= bas - haut:
+            break
+    y = haut + (bas - haut - len(lignes or [texte]) * inter) // 2
+    for i, l in enumerate(lignes or [texte]):
+        ecrire(d, 344, y + i * inter, inter, l, 'titre', taille, couleur, 'm')
+
+
 def dessiner(maintenant, mode, etat, heure_sure=True):
     c = COULEURS[mode]
     img = Image.new('RGB', (L, H), c['droite'])
@@ -288,8 +327,8 @@ def dessiner(maintenant, mode, etat, heure_sure=True):
     # À droite : ce qui reste à faire.
     t = etat['taches']
     if t and not t['reste'] and not t['fetes']:
-        coller(img, f'coche-{mode}', 312, 75)
-        ecrire(d, 344, 153, 34, 'Tout est fait' if t['prevues'] else 'Rien de prévu', 'titre', 28, c['texte'], 'm')
+        coller(img, f'coche-{mode}', 312, 34)
+        ecrire_phrase(d, phrase_du_jour(maintenant) if t['prevues'] else 'Rien de prévu', 108, 232, c['texte'])
         coller(img, f'perso-{mode}', 290, 240)
         return img
     ecrire(d, 236, 26, 28, 'Aujourd’hui', 'titre', 21, c['texte'])
@@ -309,8 +348,10 @@ def dessiner(maintenant, mode, etat, heure_sure=True):
     elif t['reste']:
         compte = f'{len(t["reste"])} à faire'
     else:
-        compte = 'Tout est fait' if t['prevues'] else ''
+        compte = ''
     ecrire(d, 452, 26, 28, compte, 'texte', 16, c['doux'], 'r')
+    if t['prevues'] and not t['reste'] and len(t['fetes']) < 4:
+        ecrire_phrase(d, phrase_du_jour(maintenant), 60 + 38 * len(t['fetes']) + 10, 300, c['texte'])
     rangees = ([(n, True) for n in t['fetes']] + [(n, False) for n in t['reste']])[:MAX_TACHES]
     for i, (nom, fete) in enumerate(rangees):
         y = 60 + 38 * i

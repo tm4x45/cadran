@@ -1,0 +1,26 @@
+# Phrases affichées quand toutes les tâches du jour sont faites : une par ligne.
+# Proverbes traditionnels, du domaine public. Rester sous 60 caractères.
+Petit à petit, l’oiseau fait son nid.
+Après la pluie, le beau temps.
+Tout est bien qui finit bien.
+Vouloir, c’est pouvoir.
+À cœur vaillant, rien d’impossible.
+Tout vient à point à qui sait attendre.
+Les petits ruisseaux font les grandes rivières.
+La nuit porte conseil.
+Rome ne s’est pas faite en un jour.
+C’est en forgeant qu’on devient forgeron.
+L’union fait la force.
+Chaque chose en son temps.
+Bien faire et laisser dire.
+La fortune sourit aux audacieux.
+Aide-toi, le ciel t’aidera.
+Plus on est de fous, plus on rit.
+Un bienfait n’est jamais perdu.
+Le soleil luit pour tout le monde.
+Tant qu’il y a de la vie, il y a de l’espoir.
+L’espoir fait vivre.
+Toute peine mérite salaire.
+À chaque jour suffit sa peine.
+Contentement passe richesse.
+Qui va lentement va sûrement.

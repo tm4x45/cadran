@@ -19,7 +19,7 @@ id cadran >/dev/null 2>&1 || useradd --system --no-create-home --shell /usr/sbin
 usermod -aG video cadran
 install -d /opt/cadran /etc/cadran
 install -d -o cadran -g cadran -m 700 /var/lib/cadran
-cp -r cadran.py assets polices /opt/cadran/
+cp -r cadran.py phrases.txt assets polices /opt/cadran/
 chown -R root:root /opt/cadran
 chmod -R u=rwX,go=rX /opt/cadran
 if [ ! -f /etc/cadran/reglages.ini ]; then
