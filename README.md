@@ -42,7 +42,7 @@ sudo systemctl restart cadran
 - `cadran.py` : lecture des données et dessin, en Python avec Pillow, directement dans `/dev/fb0`
 - `get.sh`, `installer.sh` : installation et mise à jour
 - `reglages.ini`, `cadran.service` : réglages de départ et service
-- `phrases.txt` : phrases affichées quand tout est fait, une par ligne
+- `phrases.txt` : phrases affichées quand tout est fait, une par ligne (originaux dans `phrases-sources.md`)
 - `assets/`, `polices/` : icônes et polices (Zilla Slab et Outfit, licence OFL)
 
 Météo : [Open-Meteo](https://open-meteo.com).

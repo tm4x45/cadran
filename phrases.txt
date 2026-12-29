@@ -1,26 +1,88 @@
-# Phrases affichées quand toutes les tâches du jour sont faites : une par ligne.
-# Proverbes traditionnels, du domaine public. Rester sous 60 caractères.
-Petit à petit, l’oiseau fait son nid.
-Après la pluie, le beau temps.
-Tout est bien qui finit bien.
-Vouloir, c’est pouvoir.
-À cœur vaillant, rien d’impossible.
-Tout vient à point à qui sait attendre.
-Les petits ruisseaux font les grandes rivières.
-La nuit porte conseil.
-Rome ne s’est pas faite en un jour.
-C’est en forgeant qu’on devient forgeron.
-L’union fait la force.
-Chaque chose en son temps.
-Bien faire et laisser dire.
-La fortune sourit aux audacieux.
-Aide-toi, le ciel t’aidera.
-Plus on est de fous, plus on rit.
-Un bienfait n’est jamais perdu.
-Le soleil luit pour tout le monde.
-Tant qu’il y a de la vie, il y a de l’espoir.
-L’espoir fait vivre.
-Toute peine mérite salaire.
-À chaque jour suffit sa peine.
-Contentement passe richesse.
-Qui va lentement va sûrement.
+# Phrases affichées quand toutes les tâches du jour sont faites : une par ligne, sous 70 caractères.
+# Tirées de Zen Habits et mnmlist (Leo Babauta) et du blogue de Steve Pavlina, traduites de l'anglais.
+# Originaux et liens : phrases-sources.md
+Commence, tout simplement.
+Oublie la perfection.
+Fais de petits pas.
+Le perfectionnisme est l’ennemi de l’action.
+Tu peux transformer un mauvais brouillon en un bon.
+L’action n’a pas besoin d’être rapide.
+Le reste se règle tout seul.
+Au fond, ce moment est correct.
+Là où nous sommes déjà, c’est tout aussi bien.
+Nous sommes déjà arrivés.
+Fais-en moins.
+Avoir moins, c’est plus léger.
+Laisse aller les petites choses.
+Voyage plus léger, emporte moins de peurs.
+Une chose à la fois.
+Le geste est petit, mais l’effet est immense.
+Je recommence sans cesse, à petite échelle.
+Pas besoin de tout changer d’un coup.
+Tu as tout ce qu’il faut pour être heureux maintenant.
+Tu es formidable, et tu n’as pas besoin de t’améliorer.
+Tu es déjà parfait.
+Même si tout semble aller mal, il y a sûrement une bonne chose.
+Trouve quelque chose, et dis merci pour ça.
+Parfait, c’est qui tu es, pas qui on te dit d’être.
+Continue à t’exercer, et tu prendras le tour.
+Ne te décourage pas, tu apprends.
+C’est correct, ça fait partie du processus.
+Si tu apprends à rire des choses, tu as fait du chemin.
+L’habileté vient avec la pratique.
+Laisse aller, et bientôt ce ne sera plus si grave.
+Le monde est beau, tel qu’il est.
+Je suis heureux où que je sois.
+Je suis heureux de ma vie.
+Je suis heureux avec moi-même.
+Commence par les petites choses.
+Laisse aller l’idéal.
+De la bonté envers nous-mêmes, toujours.
+Vois ta bonté.
+Sois reconnaissant envers toi-même.
+Aime ton bon cœur.
+Sois doux avec toi-même quand tu as mal.
+Vois que tu es, au fond, une bonne personne.
+Quelle merveille, et nous la tenons pour acquise.
+Un pas à la fois, je m’aide à me sentir mieux.
+Et à chaque pas, mon humeur s’améliore.
+Je ne peux pas tout régler d’un coup, alors je commence par un pas.
+Choisis un seul changement.
+Savoure cette petite victoire.
+À chaque pas, tu te sentiras mieux.
+Chaque jour, il suffit de faire un pas.
+Je suis ici pour te dire qu’il n’est pas trop tard.
+Ce n’est pas sans espoir.
+C’est possible, et parfois moins dur que tu le crois.
+C’est formidable d’être en vie en ce moment.
+De tout petits pas, chaque jour. Avec le temps, ça compte beaucoup.
+Ce sont de petits pas, et chacun est bien faisable.
+Tu es capable.
+Si j’en suis capable, tu l’es aussi.
+Ralentir, ce n’est ni de la paresse ni un abandon.
+Moins de choses, faites avec plus de soin et d’attention.
+Ralentis juste un peu.
+La vie serait ennuyeuse sans défis !
+L’attention est un cadeau.
+Ressens tout ce que ta vie a d’extraordinaire.
+Respire.
+Tourne-toi vers le moment présent.
+Tu peux agir, avec l’assurance d’être déjà formidable.
+Tu peux sourire et rayonner d’amour, sûr de qui tu es.
+Prends une respiration lente et profonde.
+Remarque la tension, laisse-la aller, et souris.
+Chaque moment, dès maintenant, peut aussitôt devenir meilleur.
+Va marcher, assieds-toi dans la nature, et laisse-toi rêver.
+Laisse-toi inspirer.
+Tu es humain, tu as droit aux émotions lourdes.
+Ton cœur a le droit de vouloir ce qu’il veut.
+Tu peux aimer l’orage et vouloir un peu de soleil aujourd’hui.
+Tombe en amour avec le moins.
+Sois heureux de ce que tu as, de ta vie, de là où tu es.
+Relève-toi et essaie encore.
+Tu es assez fort pour y faire face.
+Reconnais ton humanité.
+Je me pardonne pleinement et complètement.
+Persiste jusqu’à créer les résultats que tu veux.
+J’invite le courage dans ma vie.
+Même un petit progrès sur ce chemin peut faire toute la différence.
