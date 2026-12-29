@@ -104,7 +104,7 @@ def connexion(adresse, mot_de_passe):
 
 
 def lire_taches(adresse):
-    """Même route que le widget Android. Renvoie {'date', 'prevues', 'reste'}."""
+    """Même route que le widget Android. Renvoie {'date', 'prevues', 'reste', 'fetes'}."""
     try:
         jeton = SESSION.read_text().strip()
     except OSError:
@@ -117,8 +117,12 @@ def lire_taches(adresse):
         if e.code == 401:
             raise SessionExpiree
         raise
-    cartes = jour['cards']
-    return {'date': jour['date'], 'prevues': len(cartes), 'reste': [str(c['n']) for c in cartes if not c['done']]}
+    # Le Kanban crée les cartes d'anniversaire avec un identifiant « t_an_… » : ce ne sont pas des tâches à compter.
+    fetes, cartes = [], []
+    for c in jour['cards']:
+        (fetes if str(c['id']).startswith('t_an_') else cartes).append(c)
+    noms = lambda l: [str(c['n']) for c in l if not c['done']]
+    return {'date': jour['date'], 'prevues': len(cartes), 'reste': noms(cartes), 'fetes': noms(fetes)}
 
 
 # ---------- Météo ----------
@@ -196,7 +200,7 @@ def police(nom, taille):
     return POLICES[nom, taille]
 
 
-METRIQUES = {'texte': (1.0, 0.26), 'titre': (0.944, 0.256), 'heure': (0.944, 0.256)}
+METRIQUES = {'texte': (1.0, 0.26), 'texte-gras': (1.0, 0.26), 'titre': (0.944, 0.256), 'heure': (0.944, 0.256)}
 
 
 def base(nom, taille, haut, interligne):
@@ -229,8 +233,8 @@ def nettoyer(texte):
     return ' '.join(r.split()) or 'Sans nom'
 
 
-def couper(texte, taille, maxi):
-    f = police('texte', taille)
+def couper(texte, taille, maxi, nom='texte'):
+    f = police(nom, taille)
     if f.getlength(texte) <= maxi:
         return texte
     while texte and f.getlength(texte.rstrip() + '…') > maxi:
@@ -283,7 +287,7 @@ def dessiner(maintenant, mode, etat, heure_sure=True):
 
     # À droite : ce qui reste à faire.
     t = etat['taches']
-    if t and not t['reste']:
+    if t and not t['reste'] and not t['fetes']:
         coller(img, f'coche-{mode}', 312, 75)
         ecrire(d, 344, 153, 34, 'Tout est fait' if t['prevues'] else 'Rien de prévu', 'titre', 28, c['texte'], 'm')
         coller(img, f'perso-{mode}', 290, 240)
@@ -300,10 +304,25 @@ def dessiner(maintenant, mode, etat, heure_sure=True):
         for i, l in enumerate(lignes):
             ecrire(d, 236, 68 + 26 * i, 24, l, 'texte', 18 if i == 0 else 16, c['doux'])
         return img
-    ecrire(d, 452, 26, 28, 'hors ligne' if etat['coupe'] else f'{len(t["reste"])} à faire', 'texte', 16, c['doux'], 'r')
-    for i, nom in enumerate(t['reste'][:MAX_TACHES]):
+    if etat['coupe']:
+        compte = 'hors ligne'
+    elif t['reste']:
+        compte = f'{len(t["reste"])} à faire'
+    else:
+        compte = 'Tout est fait' if t['prevues'] else ''
+    ecrire(d, 452, 26, 28, compte, 'texte', 16, c['doux'], 'r')
+    rangees = ([(n, True) for n in t['fetes']] + [(n, False) for n in t['reste']])[:MAX_TACHES]
+    for i, (nom, fete) in enumerate(rangees):
         y = 60 + 38 * i
-        d.line((236, y, 451, y), fill=c['ligne'])
+        if i == 0 or not (fete or rangees[i - 1][1]):
+            d.line((236, y, 451, y), fill=c['ligne'])
+        if fete:
+            coller(img, f'fete-{mode}', 229, y + 3)
+            nom, taille = nettoyer(nom), 18
+            while taille > 16 and police('texte-gras', taille).getlength(nom) > 176:
+                taille -= 1
+            ecrire(d, 266, y + 8, 24, couper(nom, taille, 176, 'texte-gras'), 'texte-gras', taille, c['texte'])
+            continue
         point = Image.new('L', (32, 32), 0)
         ImageDraw.Draw(point).ellipse((0, 0, 31, 31), fill=255)
         img.paste(Image.new('RGB', (8, 8), c['point']), (236, y + 15), point.resize((8, 8), Image.LANCZOS))
