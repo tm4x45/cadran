@@ -56,6 +56,8 @@ class Reglages:
         self.latitude = c.getfloat('meteo', 'latitude', fallback=45.5088)
         self.longitude = c.getfloat('meteo', 'longitude', fallback=-73.5878)
         self.soir = plage(c.get('affichage', 'soir', fallback='18:00-08:00'))
+        self.attenue = plage(c.get('affichage', 'attenue', fallback='00:00-07:00'))
+        self.luminosite = min(100, max(10, c.getint('affichage', 'luminosite', fallback=50)))
         self.noir = plage(c.get('affichage', 'noir', fallback=''))
 
 
@@ -246,6 +248,11 @@ def coller(img, nom, x, y):
     img.paste(i, (x, y), i)
 
 
+def attenuer(img, pourcent):
+    """Assombrit l'image : le rétroéclairage de l'écran ne se commande pas depuis le Pi."""
+    return img if pourcent >= 100 else img.point(lambda v: v * pourcent // 100)
+
+
 def dessiner(maintenant, mode, etat, heure_sure=True):
     c = COULEURS[mode]
     img = Image.new('RGB', (L, H), c['droite'])
@@ -373,9 +380,10 @@ def afficher():
         else:
             mode, etat = 'soir' if dans(reg.soir, maintenant) else 'jour', donnees.etat(maintenant)
             etat['debut'] = ecoule < 90
-            image = (maintenant.strftime('%Y%m%d%H%M'), mode, sure, json.dumps(etat, sort_keys=True))
+            clarte = reg.luminosite if dans(reg.attenue, maintenant) else 100
+            image = (maintenant.strftime('%Y%m%d%H%M'), mode, clarte, sure, json.dumps(etat, sort_keys=True))
             if image != dernier:
-                ecran.montrer(dessiner(maintenant, mode, etat, sure))
+                ecran.montrer(attenuer(dessiner(maintenant, mode, etat, sure), clarte))
         dernier = image
         # Se réveille à la minute suivante, ou dès qu'une donnée arrive.
         maintenant = datetime.now()

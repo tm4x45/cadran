@@ -33,6 +33,10 @@ open('/etc/cadran/reglages.ini', 'w', encoding='utf-8').write(s)
 PY
   chmod 644 /etc/cadran/reglages.ini
 fi
+# Réglages d'avant la luminosité réduite : l'ancien écran noir par défaut lui laisse la place.
+if ! grep -q '^luminosite' /etc/cadran/reglages.ini; then
+  sed -i -e 's/^noir = 23:00-06:00$/noir =/' -e '/^soir = /a attenue = 00:00-07:00\nluminosite = 50' /etc/cadran/reglages.ini
+fi
 cat > /usr/local/bin/cadran-connexion <<'SH'
 #!/bin/sh
 sudo -u cadran python3 /opt/cadran/cadran.py --connexion && sudo systemctl try-restart cadran
